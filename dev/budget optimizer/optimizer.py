@@ -34,7 +34,7 @@ prompt = PromptTemplate(
         "suggestions": ["suggestion1", "suggestion2", ...]
     }}
 
-    Ensure that the optimized expense percentages add up to 100%.
+    Ensure that the optimized expense percentages add up to 100% while keeping the surplus equal to or higher than original value.
     {format_instructions}
     """,
     input_variables=["income", "expenses"],
@@ -67,15 +67,16 @@ def optimize_budget(income, expenses):
 
 # Example usage
 if __name__ == "__main__":
-    income = 5000
+    income = 5000000
     expenses = {
-        "Housing": 25,
+        "Housing": 15,
         "Food": 15,
         "Transportation": 10,
         "Utilities": 10,
         "Entertainment": 10,
         "Savings": 20,
-        "Other": 10
+        "Loans": 10,
+        "Surplus": 10
     }
     
     result = optimize_budget(income, expenses)
